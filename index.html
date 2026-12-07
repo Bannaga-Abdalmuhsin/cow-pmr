@@ -120,7 +120,7 @@ $('signIn').addEventListener('submit',async event=>{
     const tables={regional:'regional_performance?order=month,region',districts:'district_performance?order=month,region,district',compliance:'compliance?order=region,district',findings:'tracker?order=region,district,phase,finding',workflow:'approval_workflow?order=step'};
     data=Object.fromEntries(await Promise.all(Object.entries(tables).map(async ([name,table])=>[name,await request('/rest/v1/pmr_etl_'+table,session.access_token)])));
     if (!data.districts.length) throw new Error('No PMR data is assigned to this account.');
-    options('month',distinct(data.districts.map(row=>row.month)).reverse());
+    options('month',distinct(data.districts.map(row=>row.month)).sort((a,b)=>Date.parse('1 '+b)-Date.parse('1 '+a)));
     options('region',distinct(data.districts.map(row=>row.region)),'All assigned regions');
     render();
     $('login').hidden=true;
