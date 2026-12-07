@@ -8,25 +8,45 @@
 :root{font-family:Inter,system-ui,sans-serif;background:#f7f4fb;color:#241635;--purple:#4f1480;--line:#e7deee}
 *{box-sizing:border-box}body{margin:0}header{background:#301045;color:white;padding:30px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:16px}h1,h2,p{margin:0}h1{font-size:clamp(28px,5vw,46px)}header p{color:#dbc9ea;margin-bottom:5px}main{margin:28px auto;padding:0 18px;max-width:1400px}section,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:18px}h2{font-size:20px;margin-bottom:14px}label{display:grid;gap:5px;font-weight:600}input,select,button{font:inherit;border-radius:8px;border:1px solid #cbbbd7;padding:9px 12px;background:white;color:inherit}button{cursor:pointer;background:var(--purple);color:white;border-color:var(--purple)}button:disabled{opacity:.6;cursor:wait}form,.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.card strong{display:block;font-size:27px;color:var(--purple);margin-top:5px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);min-width:86px}th{background:#f3ecf8}td{vertical-align:top}small,#status{color:#5f5068}#status{margin:8px 0 18px}[hidden]{display:none!important}.pending{color:#92301e;font-weight:650}
 .analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px}.analysis-grid section{margin:0}.analysis-summary{padding:14px 0 18px;line-height:1.5}.analysis{margin-bottom:18px}.chart-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px;font-size:12px}.chart-legend span{border-left:10px solid var(--series);padding-left:5px}.chart-row{display:grid;grid-template-columns:minmax(90px,28%) 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.chart-label{font-size:12px;align-self:center}.chart-series{display:grid;grid-template-columns:1fr 58px;gap:6px;align-items:center;font-size:12px}.chart-series span{text-align:right}.chart-series meter{width:100%;height:12px;appearance:none}.chart-series meter::-webkit-meter-bar{background:#f1ebf5;border:0}.chart-series meter::-webkit-meter-optimum-value{background:var(--series)}.chart-series meter::-moz-meter-bar{background:var(--series)}
+html{min-height:100%;scroll-padding-top:70px}body{--rail:224px;--bar:58px;--ink:#241635}main{max-width:1550px}.topbar{position:sticky;top:0;z-index:3;min-height:var(--bar);padding:0 24px;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);font-weight:650}.topbar-left{display:flex;align-items:center;gap:14px}.workspace-brand{font-size:20px;font-weight:750;margin-bottom:22px}.workspace-brand span{display:block;font-size:12px;color:#e6cfef;margin-top:5px}.sidebar{position:fixed;top:0;bottom:0;left:0;width:var(--rail);background:#391650;color:white;z-index:4;display:flex;flex-direction:column;overflow:auto;padding:24px 15px}.sidebar nav{display:grid;gap:5px}.sidebar a{color:#f1e8f6;text-decoration:none;padding:11px 12px;border-radius:8px}.sidebar a:hover,.sidebar a[aria-current=page]{background:#653082;color:white}.sidebar-account{margin-top:auto;text-align:left;background:transparent;border:1px solid #9273a4}.workspace-open .topbar{margin-left:var(--rail)}.workspace-open main{margin-left:var(--rail);padding:0 26px}.menu-collapsed .topbar,.menu-collapsed main{margin-left:auto}.menu-collapsed .sidebar{display:none}.menu-toggle,#reset-filters{background:#f3eaf7;color:var(--purple);border-color:var(--line)}#profile{position:relative;max-width:48vw}#profile summary{cursor:pointer;overflow-wrap:anywhere}.profile-panel{position:absolute;right:0;top:28px;min-width:225px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;box-shadow:0 14px 35px #29113726;overflow-wrap:anywhere}.profile-panel p{margin:4px 0 12px;font-size:13px;font-weight:400}.page-heading{margin:0 0 18px}.page-heading p,#login p{color:#5b4f69;margin:7px 0 18px}#login{max-width:480px;margin:56px auto 0;padding:30px}#login form{display:grid}#login input,#login button{width:100%}#login:not([hidden])+p{max-width:480px;margin:12px auto}#site-chart{margin-bottom:18px}.skip{position:fixed;top:0;left:10px;z-index:7;background:#fff;padding:8px;transform:translateY(-120%)}.skip:focus{transform:none}
+@media(max-width:800px){.workspace-open .topbar,.workspace-open main{margin-left:0}.workspace-open main{padding:0 14px}.sidebar{top:var(--bar);box-shadow:8px 12px 30px #22103230}.topbar{padding:0 12px}.menu-collapsed .sidebar{display:none}}
 </style>
 </head>
 <body>
-<header><div><p>stc COW Operations</p><h1>PMR Performance</h1></div><button id="logout" hidden>Sign out</button></header>
-<main>
-<section id="login"><h2>Sign in to the PMR dashboard</h2><form id="signIn"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button></form></section>
+<a class="skip" href="#main">Skip to PMR content</a>
+<header class="topbar">
+  <div class="topbar-left"><button class="menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" hidden>Menu</button><span>stc COW / PMR</span></div>
+  <details id="profile" hidden><summary id="profile-email">Account</summary><div class="profile-panel"><strong>Signed in as</strong><p id="account-email"></p><strong>Assigned regions</strong><p id="account-regions"></p><button id="logout" hidden>Sign out</button></div></details>
+</header>
+<aside class="sidebar" id="sidebar" hidden>
+  <div class="workspace-brand">COW Operations<span>PMR workspace</span></div>
+  <nav aria-label="PMR workspace">
+    <a href="#pmr-overview" data-view="overview">Overview</a>
+    <a href="#pmr-etl" data-view="etl">ETL performance</a>
+    <a href="#pmr-sites" data-view="sites">Site performance</a>
+    <a href="#pmr-compliance" data-view="compliance">Compliance</a>
+    <a href="#pmr-findings" data-view="findings">Findings &amp; actions</a>
+    <a href="#pmr-workflow" data-view="workflow">Approval workflow</a>
+  </nav>
+  <button id="account-menu" class="sidebar-account" type="button">User settings</button>
+</aside>
+<main id="main" tabindex="-1">
+<section id="login"><h1>PMR Performance</h1><p>Sign in to view the COW preventive maintenance reports assigned to you.</p><form id="signIn"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button></form></section>
 <p id="status" role="status" aria-live="polite"></p>
 <div id="dashboard" hidden>
-<section class="filters"><label>ETL month<select id="month"></select></label><label>Region<select id="region"></select></label><label>District<select id="district"></select></label><label>Findings table status<select id="findingStatus"><option value="">All statuses</option><option>Pending</option><option>Verified closed</option></select></label></section>
-<div class="cards" id="cards"></div>
-<div class="analysis" aria-labelledby="analysis-title">
-<h2 id="analysis-title">Performance analysis</h2><p class="analysis-summary" id="analysis-summary"></p>
-<div class="analysis-grid" id="charts"></div>
+<div class="page-heading"><h1 id="page-title">PMR Overview</h1><p id="page-description"></p></div>
+<section class="filters" id="filters" aria-label="Performance filters"><label id="month-filter">ETL month<select id="month"></select></label><label>Region<select id="region"></select></label><label>District<select id="district"></select></label><label id="site-filter" hidden>Search site ID<input id="site-search" type="search" autocomplete="off"></label><label id="findings-filter" hidden>Validation status<select id="findingStatus"><option value="">All statuses</option><option>Pending</option><option>Verified closed</option></select></label><button id="reset-filters" type="button">Reset filters</button></section>
+<div class="cards" id="cards" data-pages="overview"></div>
+<div class="analysis" id="analysis" data-pages="overview etl compliance findings">
+<p class="analysis-summary" id="analysis-summary"></p><div class="analysis-grid" id="charts"></div>
 </div>
-<section><h2>ETL results by region</h2><div class="scroll" id="regional"></div></section>
-<section><h2>ETL results by district</h2><div class="scroll" id="districts"></div><small>Pass rate = PASS ÷ (PASS + FAIL). OFF-AIR, blank and other results are tracked separately.</small></section>
-<section><h2>November compliance by district</h2><div class="scroll" id="compliance"></div></section>
-<section><h2>Findings and corrective actions</h2><div class="scroll" id="findings"></div></section>
-<section><h2>ETL approval workflow</h2><div class="scroll" id="workflow"></div></section>
+<section data-pages="etl"><h2>ETL results by region</h2><div class="scroll" id="regional"></div></section>
+<section data-pages="etl"><h2>ETL results by district</h2><div class="scroll" id="districts"></div><small>Pass rate = PASS ÷ (PASS + FAIL). OFF-AIR, blank and other results are tracked separately.</small></section>
+<div id="site-chart" class="analysis-grid" data-pages="sites"></div>
+<section data-pages="sites"><h2>ETL results by site</h2><div class="scroll" id="sites"></div></section>
+<section data-pages="compliance"><h2>November compliance by district</h2><div class="scroll" id="compliance"></div></section>
+<section data-pages="findings"><h2>Findings and corrective actions</h2><div class="scroll" id="findings"></div></section>
+<section data-pages="workflow"><h2>ETL approval workflow</h2><div class="scroll" id="workflow"></div></section>
 </div>
 </main>
 <script>
@@ -40,6 +60,48 @@ const label = value => value?.replaceAll('_', ' ') ?? '—';
 const distinct = values => [...new Set(values)].sort();
 let data;
 let session;
+const views={
+  overview:['PMR Overview','Monthly ETL results and November compliance across your assigned regions.'],
+  etl:['ETL Performance','Compare October and November results by region and district.'],
+  sites:['Site Performance','Find a site and review its ETL counts for the selected month.'],
+  compliance:['District Compliance','Review November audit scores and work orders by district.'],
+  findings:['Findings & Actions','Review corrective actions, evidence and closure status.'],
+  workflow:['Approval Workflow','See the required PMR quality checks and approval roles.']
+};
+function currentView(){
+  const view=location.hash.startsWith('#pmr-') ? location.hash.slice(5) : '';
+  return Object.hasOwn(views,view) ? view : 'overview';
+}
+function syncView(){
+  if(!data) return;
+  const view=currentView();
+  const [title,description]=views[view];
+  $('page-title').textContent=title;
+  $('page-description').textContent=description;
+  $('filters').hidden=view==='workflow';
+  $('month-filter').hidden=!['overview','etl','sites'].includes(view);
+  $('site-filter').hidden=view!=='sites';
+  $('findings-filter').hidden=view!=='findings';
+  $('analysis-summary').hidden=view!=='overview';
+  document.querySelectorAll('[data-pages]').forEach(node=>{node.hidden=!node.dataset.pages.split(' ').includes(view);});
+  document.querySelectorAll('[data-view]').forEach(link=>{
+    if(link.dataset.view===view)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+}
+function menu(open){
+  document.body.classList.toggle('menu-collapsed',!open);
+  $('menu-toggle').setAttribute('aria-expanded',String(open));
+}
+async function readSites(token){
+  const sites=[];
+  for(let offset=0;;offset+=500){
+    const page=await request('/rest/v1/pmr_etl_site_counts?order=month,region,district,site&limit=500&offset='+offset,token);
+    sites.push(...page);
+    if(page.length<500)return sites;
+  }
+}
+
 async function request(path, token, body) {
   const response = await fetch(url + path, {
     method: body ? 'POST' : 'GET',
@@ -166,7 +228,7 @@ function renderAnalysis(month, scopedRows, currentRows, compliance, findings) {
   if(ordered[0]?.fail>0) notes.push(`${label(ordered[0].district)} recorded the most failures in scope (${count(ordered[0].fail)}).`);
   if(complianceOrder[0] && woPending(complianceOrder[0])>0) notes.push(`${label(complianceOrder[0].district)} had the largest November work-order backlog in scope (${count(woPending(complianceOrder[0]))}).`);
   $('analysis-summary').textContent=notes.join(' ');
-  $('charts').replaceChildren(
+  const panels=[
     chart('Monthly ETL pass rate',monthData.map(([m,rows])=>[m,[rate(rows)]]),metric(['Pass rate']),pct,1),
     chart('Monthly ETL result volumes',monthData.map(([m,rows])=>[m,['pass','fail','off_air','blank','other'].map(field=>total(rows,field))]),metric(['PASS','FAIL','OFF-AIR','Blank','Other'])),
     chart('Pass rate by region',regionRates,metric(months),pct,1),
@@ -176,7 +238,10 @@ function renderAnalysis(month, scopedRows, currentRows, compliance, findings) {
     chart('November work orders by district',complianceOrder.map(row=>[label(row.district),[Number(row.closed_wo),woPending(row)]]),metric(['Closed','Remaining'])),
     chart('Findings validation by region',findingsByRegion,metric(statuses)),
     chart('Findings validation by phase',findingsByPhase,metric(statuses))
-  );
+  ];
+  const pages=['overview etl','overview etl','overview etl','etl','etl','compliance','overview compliance','findings','findings'];
+  const visible=panels.filter((_,i)=>pages[i].split(' ').includes(currentView()));
+  $('charts').replaceChildren(...visible);
 }
 function render() {
   const month=$('month').value, region=$('region').value;
@@ -195,6 +260,16 @@ function render() {
   table('districts',[regionCol,districtCol,...etlCols],districtRows);
   table('compliance',[regionCol,districtCol,['Phase 1 audit','phase_1_audit',pct],['Phase 2 audit','phase_2_audit',pct],['Change (pp)','change_pp',count],['Planned WOs','planned_wo',count],['Closed WOs','closed_wo',count],['WO closure','wo_closure',pct],['Verified ETLs','verified_etls',count],['Verified findings','verified_complete',pct],['Pending validation','pending_validation',pct]],compliance);
   table('findings',[regionCol,districtCol,['Phase','phase'],['Finding','finding'],['Corrective action','corrective_action'],['Owner','owner_role'],['Target date','target_date'],['Expected evidence','expected_evidence'],['District update','district_update'],['Status','status'],['Evidence','evidence'],['Approval reference','approval_reference'],['Validation','counted_status']],findings.filter(row=>!$('findingStatus').value || row.counted_status===$('findingStatus').value));
+  if(currentView()==='sites'){
+    const query=$('site-search').value.trim().toUpperCase();
+    const rows=data.sites.filter(row=>row.month===month && inScope(row) && row.site.toUpperCase().includes(query))
+      .map(row=>({...row,pass_rate:rate([row])}))
+      .sort((a,b)=>b.fail-a.fail || a.site.localeCompare(b.site));
+    const highest=rows.filter(row=>row.fail>0).slice(0,12);
+    $('site-chart').replaceChildren(chart('Sites with the most ETL failures',highest.map(row=>[row.site+' · '+label(row.district),[row.fail]]),[['FAIL',palette[0]]]));
+    table('sites',[['Site','site'],regionCol,districtCol,...etlCols],rows);
+  }
+  syncView();
   table('workflow',[['Step','step'],['Role','role'],['Required check','required_check'],['Record retained','record_retained']],data.workflow);
 }
 $('signIn').addEventListener('submit',async event=>{
@@ -210,6 +285,16 @@ $('signIn').addEventListener('submit',async event=>{
     if (!data.districts.length) throw new Error('No PMR data is assigned to this account.');
     options('month',distinct(data.districts.map(row=>row.month)).sort((a,b)=>monthOrder(b,a)));
     options('region',distinct(data.districts.map(row=>row.region)),'All assigned regions');
+    data.sites=await readSites(session.access_token);
+    const email=session.user?.email ?? credentials.email;
+    $('account-email').textContent=email;
+    $('profile-email').textContent=email;
+    $('account-regions').textContent=distinct(data.districts.map(row=>label(row.region))).join(', ');
+    $('profile').hidden=false;
+    $('sidebar').hidden=false;
+    $('menu-toggle').hidden=false;
+    document.body.classList.add('workspace-open');
+    menu(!matchMedia('(max-width: 800px)').matches);
     render();
     $('login').hidden=true;
     $('dashboard').hidden=false;
@@ -230,10 +315,39 @@ $('logout').addEventListener('click',async ()=>{
   data=null;
   for (const id of ['regional','districts','compliance','findings','workflow','cards','charts','analysis-summary','month','region','district']) $(id).replaceChildren();
   $('dashboard').hidden=true;
+  $('sidebar').hidden=true;
+  $('menu-toggle').hidden=true;
+  $('profile').hidden=true;
+  $('profile').open=false;
+  $('account-email').textContent='';
+  $('account-regions').textContent='';
+  $('profile-email').textContent='Account';
+  $('site-search').value='';
+  $('findingStatus').value='';
+  $('sites').replaceChildren();
+  $('site-chart').replaceChildren();
+  document.body.classList.remove('workspace-open','menu-collapsed');
   $('logout').hidden=true;
   $('login').hidden=false;
   $('status').textContent='';
   if(token) try {await request('/auth/v1/logout?scope=local',token,{});} catch {}
+});
+$('menu-toggle').addEventListener('click',()=>menu(document.body.classList.contains('menu-collapsed')));
+$('account-menu').addEventListener('click',()=>{$('profile').open=true;$('profile-email').focus();});
+$('site-search').addEventListener('input',render);
+$('reset-filters').addEventListener('click',()=>{
+  $('month').selectedIndex=0;
+  $('region').value='';
+  $('district').value='';
+  $('site-search').value='';
+  $('findingStatus').value='';
+  render();
+});
+window.addEventListener('hashchange',()=>{
+  if(!data)return;
+  if(location.hash==='#main')return;
+  if(matchMedia('(max-width: 800px)').matches)menu(false);
+  render();
 });
 for(const id of ['month','region','district','findingStatus']) $(id).addEventListener('change',render);
 </script>
