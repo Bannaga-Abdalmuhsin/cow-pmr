@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMR Performance | COW Operations</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;background:#f7f4fb;color:#241635;--purple:#4f1480;--line:#e7deee}
+*{box-sizing:border-box}body{margin:0}header{background:#301045;color:white;padding:30px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:16px}h1,h2,p{margin:0}h1{font-size:clamp(28px,5vw,46px)}header p{color:#dbc9ea;margin-bottom:5px}main{margin:28px auto;padding:0 18px;max-width:1400px}section,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:18px}h2{font-size:20px;margin-bottom:14px}label{display:grid;gap:5px;font-weight:600}input,select,button{font:inherit;border-radius:8px;border:1px solid #cbbbd7;padding:9px 12px;background:white;color:inherit}button{cursor:pointer;background:var(--purple);color:white;border-color:var(--purple)}button:disabled{opacity:.6;cursor:wait}form,.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.card strong{display:block;font-size:27px;color:var(--purple);margin-top:5px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);min-width:86px}th{background:#f3ecf8}td{vertical-align:top}small,#status{color:#5f5068}#status{margin:8px 0 18px}[hidden]{display:none!important}.pending{color:#92301e;font-weight:650}
+</style>
+</head>
+<body>
+<header><div><p>stc COW Operations</p><h1>PMR Performance</h1></div><button id="logout" hidden>Sign out</button></header>
+<main>
+<section id="login"><h2>Sign in to the PMR dashboard</h2><form id="signIn"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button></form></section>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="dashboard" hidden>
+<section class="filters"><label>ETL month<select id="month"></select></label><label>Region<select id="region"></select></label><label>District<select id="district"></select></label><label>Findings status<select id="findingStatus"><option value="">All statuses</option><option>Pending</option><option>Verified closed</option></select></label></section>
+<div class="cards" id="cards"></div>
+<section><h2>ETL results by region</h2><div class="scroll" id="regional"></div></section>
+<section><h2>ETL results by district</h2><div class="scroll" id="districts"></div><small>Pass rate = PASS ÷ (PASS + FAIL). OFF-AIR, blank and other results are tracked separately.</small></section>
+<section><h2>November compliance by district</h2><div class="scroll" id="compliance"></div></section>
+<section><h2>Findings and corrective actions</h2><div class="scroll" id="findings"></div></section>
+<section><h2>ETL approval workflow</h2><div class="scroll" id="workflow"></div></section>
+</div>
+</main>
+<script>
+const url = 'https://vtsqazxhszbmwiswthgt.supabase.co';
+const key = 'sb_publishable_4KjgwIbzTvjOVcqz0AB7Eg_5rJLruG3';
+const $ = id => document.getElementById(id);
+const number = new Intl.NumberFormat('en');
+const pct = value => value == null ? '—' : number.format(Math.round(Number(value) * 1000) / 10) + '%';
+const count = value => value == null ? '—' : number.format(value);
+const label = value => value?.replaceAll('_', ' ') ?? '—';
+const distinct = values => [...new Set(values)].sort();
+let data;
+let session;
+async function request(path, token, body) {
+  const response = await fetch(url + path, {
+    method: body ? 'POST' : 'GET',
+    headers: {apikey:key, ...(token ? {Authorization:'Bearer '+token} : {}), ...(body ? {'Content-Type':'application/json'} : {})},
+    body:body && JSON.stringify(body),
+    cache:'no-store'
+  });
+  const result = response.status === 204 ? null : await response.json();
+  if (!response.ok) throw new Error(result.msg || result.message || 'Request failed');
+  return result;
+}
+function options(id, values, all) {
+  const select = $(id), previous = select.value;
+  select.replaceChildren(...(all ? [new Option(all,'')] : []), ...values.map(v => new Option(label(v),v)));
+  if ([...select.options].some(option => option.value === previous)) select.value = previous;
+}
+function table(id, columns, rows) {
+  const container = $(id);
+  if (!rows.length) {
+    const empty = document.createElement('p');
+    empty.textContent = 'No records match these filters.';
+    container.replaceChildren(empty);
+    return;
+  }
+  const table = document.createElement('table');
+  const heading = table.createTHead().insertRow();
+  for (const [name] of columns) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = name;
+    heading.append(th);
+  }
+  const body = table.createTBody();
+  for (const row of rows) {
+    const tr = body.insertRow();
+    for (const [, field, format] of columns) {
+      const td = tr.insertCell();
+      td.textContent = format ? format(row[field]) : row[field] ?? '—';
+      if (field==='counted_status' && row[field]==='Pending') td.className='pending';
+    }
+  }
+  container.replaceChildren(table);
+}
+function card(name, value) {
+  const div = document.createElement('div');
+  div.className='card';
+  div.append(name);
+  const strong=document.createElement('strong');
+  strong.textContent=value;
+  div.append(strong);
+  return div;
+}
+const etlCols=[['PASS','pass',count],['FAIL','fail',count],['OFF-AIR','off_air',count],['Blank','blank',count],['Other','other',count],['Pass rate','pass_rate',pct]];
+const regionCol=['Region','region',label], districtCol=['District','district',label];
+const total=(rows, field)=>rows.reduce((sum,row)=>sum+Number(row[field] ?? 0),0);
+const districtKey=value=>String(value ?? '').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');
+function render() {
+  const month=$('month').value, region=$('region').value;
+  const regionalMatch=row=>!region || row.region===region;
+  options('district',distinct(data.districts.filter(regionalMatch).map(row=>row.district)),'All districts');
+  const district=$('district').value;
+  const inScope=row=>regionalMatch(row) && (!district || districtKey(row.district)===district);
+  const districtRows=data.districts.filter(row=>row.month===month && inScope(row));
+  const compliance=data.compliance.filter(inScope);
+  const findings=data.findings.filter(inScope);
+  const pass=total(districtRows,'pass'), fail=total(districtRows,'fail'), planned=total(compliance,'planned_wo');
+  const verified=findings.filter(row=>row.counted_status==='Verified closed').length;
+  $('cards').replaceChildren(card('ETL pass rate',pct(pass+fail ? pass/(pass+fail) : null)),card('ETL failures',count(fail)),card('November WO closure',pct(planned ? total(compliance,'closed_wo')/planned : null)),card('Verified findings',pct(findings.length ? verified/findings.length : null)),card('Pending validation',count(findings.filter(row=>row.counted_status==='Pending').length)));
+  table('regional',[regionCol,...etlCols],data.regional.filter(row=>row.month===month && regionalMatch(row)));
+  table('districts',[regionCol,districtCol,...etlCols],districtRows);
+  table('compliance',[regionCol,districtCol,['Phase 1 audit','phase_1_audit',pct],['Phase 2 audit','phase_2_audit',pct],['Change (pp)','change_pp',count],['Planned WOs','planned_wo',count],['Closed WOs','closed_wo',count],['WO closure','wo_closure',pct],['Verified ETLs','verified_etls',count],['Verified findings','verified_complete',pct],['Pending validation','pending_validation',pct]],compliance);
+  table('findings',[regionCol,districtCol,['Phase','phase'],['Finding','finding'],['Corrective action','corrective_action'],['Owner','owner_role'],['Target date','target_date'],['Expected evidence','expected_evidence'],['District update','district_update'],['Status','status'],['Evidence','evidence'],['Approval reference','approval_reference'],['Validation','counted_status']],findings.filter(row=>!$('findingStatus').value || row.counted_status===$('findingStatus').value));
+  table('workflow',[['Step','step'],['Role','role'],['Required check','required_check'],['Record retained','record_retained']],data.workflow);
+}
+$('signIn').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const form=event.currentTarget, button=form.querySelector('button');
+  button.disabled=true;
+  $('status').textContent='Signing in…';
+  try {
+    const credentials=Object.fromEntries(new FormData(form));
+    session=await request('/auth/v1/token?grant_type=password',null,credentials);
+    const tables={regional:'regional_performance?order=month,region',districts:'district_performance?order=month,region,district',compliance:'compliance?order=region,district',findings:'tracker?order=region,district,phase,finding',workflow:'approval_workflow?order=step'};
+    data=Object.fromEntries(await Promise.all(Object.entries(tables).map(async ([name,table])=>[name,await request('/rest/v1/pmr_etl_'+table,session.access_token)])));
+    if (!data.districts.length) throw new Error('No PMR data is assigned to this account.');
+    options('month',distinct(data.districts.map(row=>row.month)).reverse());
+    options('region',distinct(data.districts.map(row=>row.region)),'All assigned regions');
+    render();
+    $('login').hidden=true;
+    $('dashboard').hidden=false;
+    $('logout').hidden=false;
+    $('status').textContent='';
+  } catch(error) {
+    session=null;
+    data=null;
+    $('status').textContent=error.message;
+  } finally {
+    form.elements.password.value='';
+    button.disabled=false;
+  }
+});
+$('logout').addEventListener('click',async ()=>{
+  const token=session?.access_token;
+  session=null;
+  data=null;
+  for (const id of ['regional','districts','compliance','findings','workflow','cards','month','region','district']) $(id).replaceChildren();
+  $('dashboard').hidden=true;
+  $('logout').hidden=true;
+  $('login').hidden=false;
+  $('status').textContent='';
+  if(token) try {await request('/auth/v1/logout?scope=local',token,{});} catch {}
+});
+for(const id of ['month','region','district','findingStatus']) $(id).addEventListener('change',render);
+</script>
+</body>
+</html>
