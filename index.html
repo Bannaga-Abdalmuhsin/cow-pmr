@@ -7,6 +7,7 @@
 <style>
 :root{font-family:Inter,system-ui,sans-serif;background:#f7f4fb;color:#241635;--purple:#4f1480;--line:#e7deee}
 *{box-sizing:border-box}body{margin:0}header{background:#301045;color:white;padding:30px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:16px}h1,h2,p{margin:0}h1{font-size:clamp(28px,5vw,46px)}header p{color:#dbc9ea;margin-bottom:5px}main{margin:28px auto;padding:0 18px;max-width:1400px}section,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:18px}h2{font-size:20px;margin-bottom:14px}label{display:grid;gap:5px;font-weight:600}input,select,button{font:inherit;border-radius:8px;border:1px solid #cbbbd7;padding:9px 12px;background:white;color:inherit}button{cursor:pointer;background:var(--purple);color:white;border-color:var(--purple)}button:disabled{opacity:.6;cursor:wait}form,.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.card strong{display:block;font-size:27px;color:var(--purple);margin-top:5px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);min-width:86px}th{background:#f3ecf8}td{vertical-align:top}small,#status{color:#5f5068}#status{margin:8px 0 18px}[hidden]{display:none!important}.pending{color:#92301e;font-weight:650}
+.analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px}.analysis-grid section{margin:0}.analysis-summary{padding:14px 0 18px;line-height:1.5}.analysis{margin-bottom:18px}.chart-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px;font-size:12px}.chart-legend span{border-left:10px solid var(--series);padding-left:5px}.chart-row{display:grid;grid-template-columns:minmax(90px,28%) 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.chart-label{font-size:12px;align-self:center}.chart-series{display:grid;grid-template-columns:1fr 58px;gap:6px;align-items:center;font-size:12px}.chart-series span{text-align:right}.chart-series meter{width:100%;height:12px;appearance:none}.chart-series meter::-webkit-meter-bar{background:#f1ebf5;border:0}.chart-series meter::-webkit-meter-optimum-value{background:var(--series)}.chart-series meter::-moz-meter-bar{background:var(--series)}
 </style>
 </head>
 <body>
@@ -15,8 +16,12 @@
 <section id="login"><h2>Sign in to the PMR dashboard</h2><form id="signIn"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button></form></section>
 <p id="status" role="status" aria-live="polite"></p>
 <div id="dashboard" hidden>
-<section class="filters"><label>ETL month<select id="month"></select></label><label>Region<select id="region"></select></label><label>District<select id="district"></select></label><label>Findings status<select id="findingStatus"><option value="">All statuses</option><option>Pending</option><option>Verified closed</option></select></label></section>
+<section class="filters"><label>ETL month<select id="month"></select></label><label>Region<select id="region"></select></label><label>District<select id="district"></select></label><label>Findings table status<select id="findingStatus"><option value="">All statuses</option><option>Pending</option><option>Verified closed</option></select></label></section>
 <div class="cards" id="cards"></div>
+<div class="analysis" aria-labelledby="analysis-title">
+<h2 id="analysis-title">Performance analysis</h2><p class="analysis-summary" id="analysis-summary"></p>
+<div class="analysis-grid" id="charts"></div>
+</div>
 <section><h2>ETL results by region</h2><div class="scroll" id="regional"></div></section>
 <section><h2>ETL results by district</h2><div class="scroll" id="districts"></div><small>Pass rate = PASS ÷ (PASS + FAIL). OFF-AIR, blank and other results are tracked separately.</small></section>
 <section><h2>November compliance by district</h2><div class="scroll" id="compliance"></div></section>
@@ -91,6 +96,88 @@ const etlCols=[['PASS','pass',count],['FAIL','fail',count],['OFF-AIR','off_air',
 const regionCol=['Region','region',label], districtCol=['District','district',label];
 const total=(rows, field)=>rows.reduce((sum,row)=>sum+Number(row[field] ?? 0),0);
 const districtKey=value=>String(value ?? '').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');
+const palette=['#611687','#218078','#a54b20','#687184','#8a6b91'];
+const monthOrder=(a,b)=>Date.parse('1 '+a)-Date.parse('1 '+b);
+const rate=rows=>{
+  const pass=total(rows,'pass'), fail=total(rows,'fail');
+  return pass+fail ? pass/(pass+fail) : null;
+};
+function chart(title, rows, series, format=count, fixedMax) {
+  const panel=document.createElement('section'), heading=document.createElement('h2');
+  heading.textContent=title;
+  panel.append(heading);
+  const legend=document.createElement('div');
+  legend.className='chart-legend';
+  series.forEach(([name,color])=>{
+    const tag=document.createElement('span');
+    tag.textContent=name;
+    tag.style.setProperty('--series',color);
+    legend.append(tag);
+  });
+  panel.append(legend);
+  const max=fixedMax ?? Math.max(1,...rows.flatMap(([,values])=>values));
+  if(!rows.length) panel.append('No data for this selection.');
+  for(const [name,values] of rows){
+    const row=document.createElement('div'), caption=document.createElement('span'), plot=document.createElement('div');
+    row.className='chart-row';
+    caption.className='chart-label';
+    caption.textContent=name;
+    values.forEach((value,i)=>{
+      const item=document.createElement('div'), text=document.createElement('span');
+      item.className='chart-series';
+      text.textContent=format(value);
+      if(value!=null){
+        const bar=document.createElement('meter');
+        bar.min=0;
+        bar.max=max;
+        bar.value=value;
+        bar.style.setProperty('--series',series[i][1]);
+        bar.setAttribute('aria-label',name+' '+series[i][0]+' '+text.textContent);
+        item.append(bar);
+      } else item.append(document.createElement('span'));
+      item.append(text);
+      plot.append(item);
+    });
+    row.append(caption,plot);
+    panel.append(row);
+  }
+  return panel;
+}
+function renderAnalysis(month, scopedRows, currentRows, compliance, findings) {
+  const months=distinct(scopedRows.map(row=>row.month)).sort(monthOrder);
+  const monthData=months.map(m=>[m,scopedRows.filter(row=>row.month===m)]);
+  const regions=distinct(scopedRows.map(row=>row.region));
+  const regionRates=regions.map(region=>[label(region),monthData.map(([,rows])=>rate(rows.filter(row=>row.region===region)))]);
+  const ordered=[...currentRows].sort((a,b)=>b.fail-a.fail || a.district.localeCompare(b.district));
+  const districtRates=ordered.map(row=>[label(row.district),monthData.map(([,rows])=>rate(rows.filter(peer=>peer.region===row.region && peer.district===row.district)))]);
+  const woPending=row=>Math.max(0,row.planned_wo-row.closed_wo);
+  const complianceOrder=[...compliance].sort((a,b)=>woPending(b)-woPending(a));
+  const statuses=['Verified closed','Pending'];
+  const subjects=distinct(findings.map(row=>row.region));
+  const findingsByRegion=subjects.map(region=>[label(region),statuses.map(status=>findings.filter(row=>row.region===region && row.counted_status===status).length)]);
+  const phases=distinct(findings.map(row=>row.phase));
+  const findingsByPhase=phases.map(phase=>['Phase '+phase,statuses.map(status=>findings.filter(row=>row.phase===phase && row.counted_status===status).length)]);
+  const metric=(names)=>names.map((name,i)=>[name,palette[i%palette.length]]);
+  const prev=monthData[months.indexOf(month)-1];
+  const current=rate(currentRows), prior=prev ? rate(prev[1]) : null;
+  const delta=current!=null && prior!=null ? current-prior : null;
+  const notes=[];
+  if(delta!=null) notes.push(`${month} pass rate was ${pct(current)} (${delta>=0?'+':''}${(delta*100).toFixed(1)} pp vs ${prev[0]}).`);
+  if(ordered[0]?.fail>0) notes.push(`${label(ordered[0].district)} recorded the most failures in scope (${count(ordered[0].fail)}).`);
+  if(complianceOrder[0] && woPending(complianceOrder[0])>0) notes.push(`${label(complianceOrder[0].district)} had the largest November work-order backlog in scope (${count(woPending(complianceOrder[0]))}).`);
+  $('analysis-summary').textContent=notes.join(' ');
+  $('charts').replaceChildren(
+    chart('Monthly ETL pass rate',monthData.map(([m,rows])=>[m,[rate(rows)]]),metric(['Pass rate']),pct,1),
+    chart('Monthly ETL result volumes',monthData.map(([m,rows])=>[m,['pass','fail','off_air','blank','other'].map(field=>total(rows,field))]),metric(['PASS','FAIL','OFF-AIR','Blank','Other'])),
+    chart('Pass rate by region',regionRates,metric(months),pct,1),
+    chart('District ETL failures · '+month,ordered.map(row=>[label(row.district),[Number(row.fail)]]),metric(['FAIL'])),
+    chart('ETL pass rate by district',districtRates,metric(months),pct,1),
+    chart('District audit scores',compliance.map(row=>[label(row.district),[row.phase_1_audit,row.phase_2_audit]]),metric(['Phase 1','Phase 2']),pct,1),
+    chart('November work orders by district',complianceOrder.map(row=>[label(row.district),[Number(row.closed_wo),woPending(row)]]),metric(['Closed','Remaining'])),
+    chart('Findings validation by region',findingsByRegion,metric(statuses)),
+    chart('Findings validation by phase',findingsByPhase,metric(statuses))
+  );
+}
 function render() {
   const month=$('month').value, region=$('region').value;
   const regionalMatch=row=>!region || row.region===region;
@@ -103,6 +190,7 @@ function render() {
   const pass=total(districtRows,'pass'), fail=total(districtRows,'fail'), planned=total(compliance,'planned_wo');
   const verified=findings.filter(row=>row.counted_status==='Verified closed').length;
   $('cards').replaceChildren(card('ETL pass rate',pct(pass+fail ? pass/(pass+fail) : null)),card('ETL failures',count(fail)),card('November WO closure',pct(planned ? total(compliance,'closed_wo')/planned : null)),card('Verified findings',pct(findings.length ? verified/findings.length : null)),card('Pending validation',count(findings.filter(row=>row.counted_status==='Pending').length)));
+  renderAnalysis(month,data.districts.filter(inScope),districtRows,compliance,findings);
   table('regional',[regionCol,...etlCols],data.regional.filter(row=>row.month===month && regionalMatch(row)));
   table('districts',[regionCol,districtCol,...etlCols],districtRows);
   table('compliance',[regionCol,districtCol,['Phase 1 audit','phase_1_audit',pct],['Phase 2 audit','phase_2_audit',pct],['Change (pp)','change_pp',count],['Planned WOs','planned_wo',count],['Closed WOs','closed_wo',count],['WO closure','wo_closure',pct],['Verified ETLs','verified_etls',count],['Verified findings','verified_complete',pct],['Pending validation','pending_validation',pct]],compliance);
@@ -120,7 +208,7 @@ $('signIn').addEventListener('submit',async event=>{
     const tables={regional:'regional_performance?order=month,region',districts:'district_performance?order=month,region,district',compliance:'compliance?order=region,district',findings:'tracker?order=region,district,phase,finding',workflow:'approval_workflow?order=step'};
     data=Object.fromEntries(await Promise.all(Object.entries(tables).map(async ([name,table])=>[name,await request('/rest/v1/pmr_etl_'+table,session.access_token)])));
     if (!data.districts.length) throw new Error('No PMR data is assigned to this account.');
-    options('month',distinct(data.districts.map(row=>row.month)).sort((a,b)=>Date.parse('1 '+b)-Date.parse('1 '+a)));
+    options('month',distinct(data.districts.map(row=>row.month)).sort((a,b)=>monthOrder(b,a)));
     options('region',distinct(data.districts.map(row=>row.region)),'All assigned regions');
     render();
     $('login').hidden=true;
@@ -140,7 +228,7 @@ $('logout').addEventListener('click',async ()=>{
   const token=session?.access_token;
   session=null;
   data=null;
-  for (const id of ['regional','districts','compliance','findings','workflow','cards','month','region','district']) $(id).replaceChildren();
+  for (const id of ['regional','districts','compliance','findings','workflow','cards','charts','analysis-summary','month','region','district']) $(id).replaceChildren();
   $('dashboard').hidden=true;
   $('logout').hidden=true;
   $('login').hidden=false;
