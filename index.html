@@ -10,6 +10,8 @@
 .analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px}.analysis-grid section{margin:0}.analysis-summary{padding:14px 0 18px;line-height:1.5}.analysis{margin-bottom:18px}.chart-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px;font-size:12px}.chart-legend span{border-left:10px solid var(--series);padding-left:5px}.chart-row{display:grid;grid-template-columns:minmax(90px,28%) 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.chart-label{font-size:12px;align-self:center}.chart-series{display:grid;grid-template-columns:1fr 58px;gap:6px;align-items:center;font-size:12px}.chart-series span{text-align:right}.chart-series meter{width:100%;height:12px;appearance:none}.chart-series meter::-webkit-meter-bar{background:#f1ebf5;border:0}.chart-series meter::-webkit-meter-optimum-value{background:var(--series)}.chart-series meter::-moz-meter-bar{background:var(--series)}
 html{min-height:100%;scroll-padding-top:70px}body{--rail:224px;--bar:58px;--ink:#241635}main{max-width:1550px}.topbar{position:sticky;top:0;z-index:3;min-height:var(--bar);padding:0 24px;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);font-weight:650}.topbar-left{display:flex;align-items:center;gap:14px}.workspace-brand{font-size:20px;font-weight:750;margin-bottom:22px}.workspace-brand span{display:block;font-size:12px;color:#e6cfef;margin-top:5px}.sidebar{position:fixed;top:0;bottom:0;left:0;width:var(--rail);background:#391650;color:white;z-index:4;display:flex;flex-direction:column;overflow:auto;padding:24px 15px}.sidebar nav{display:grid;gap:5px}.sidebar a{color:#f1e8f6;text-decoration:none;padding:11px 12px;border-radius:8px}.sidebar a:hover,.sidebar a[aria-current=page]{background:#653082;color:white}.sidebar-account{margin-top:auto;text-align:left;background:transparent;border:1px solid #9273a4}.workspace-open .topbar{margin-left:var(--rail)}.workspace-open main{margin-left:var(--rail);padding:0 26px}.menu-collapsed .topbar,.menu-collapsed main{margin-left:auto}.menu-collapsed .sidebar{display:none}.menu-toggle,#reset-filters{background:#f3eaf7;color:var(--purple);border-color:var(--line)}#profile{position:relative;max-width:48vw}#profile summary{cursor:pointer;overflow-wrap:anywhere}.profile-panel{position:absolute;right:0;top:28px;min-width:225px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;box-shadow:0 14px 35px #29113726;overflow-wrap:anywhere}.profile-panel p{margin:4px 0 12px;font-size:13px;font-weight:400}.page-heading{margin:0 0 18px}.page-heading p,#login p{color:#5b4f69;margin:7px 0 18px}#login{max-width:480px;margin:56px auto 0;padding:30px}#login form{display:grid}#login input,#login button{width:100%}#login:not([hidden])+p{max-width:480px;margin:12px auto}#site-chart{margin-bottom:18px}.skip{position:fixed;top:0;left:10px;z-index:7;background:#fff;padding:8px;transform:translateY(-120%)}.skip:focus{transform:none}
 @media(max-width:800px){.workspace-open .topbar,.workspace-open main{margin-left:0}.workspace-open main{padding:0 14px}.sidebar{top:var(--bar);box-shadow:8px 12px 30px #22103230}.topbar{padding:0 12px}.menu-collapsed .sidebar{display:none}}
+:root{background:#f5f5f7;color:#17171b;--purple:#643b8f;--line:#e7e4eb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{--rail:235px;--bar:64px}.topbar{background:#ffffffed;backdrop-filter:blur(18px);font-size:14px}.sidebar{background:#211929;padding:28px 15px;color:#f9f6fc}.workspace-brand{letter-spacing:-.04em}.sidebar a{font-size:14px;font-weight:600}.sidebar a:hover,.sidebar a[aria-current=page]{background:#49305a}.sidebar nav .nav-group{font-size:11px;color:#d3bfdc;margin:18px 12px 2px}.workspace-open main{padding:0 28px}main{margin-top:24px}.page-heading{margin-bottom:20px}h1{font-size:clamp(31px,4.5vw,58px);letter-spacing:-.055em;font-weight:730}h2{letter-spacing:-.025em}section,.card{border-radius:22px;box-shadow:0 4px 18px #29113706}.card strong{font-size:clamp(22px,3vw,33px);letter-spacing:-.05em}.filters{position:relative;padding:15px 18px;gap:12px}.filters label{font-size:13px}.month-controls{display:flex;align-items:center;gap:12px}.month-controls label:last-child{display:flex;align-items:center;gap:4px;white-space:nowrap}.month-controls input[type=checkbox]{accent-color:var(--purple)}#login{background:linear-gradient(135deg,#fff 50%,#f1eaf9);padding:38px}#login h1{font-size:43px}button:hover{filter:brightness(1.09)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9563b6;outline-offset:2px}.equipment-grid{display:grid;grid-template-columns:minmax(330px,1.24fr) minmax(260px,.76fr);gap:16px}.equipment-grid .cards{align-content:start}.equipment-grid .card{margin:0}.equipment-figure svg{width:100%;max-height:365px;display:block}.equipment-figure small{display:block;line-height:1.5}.equipment-figure g[role=button]{cursor:pointer;outline:none}.equipment-figure g[role=button]:focus rect{stroke:#17171b;stroke-width:3}.tool-row,.pagination{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:12px 0}.tool-row label{font-size:13px}.pagination{justify-content:space-between;align-items:center}.pagination span{color:#5b4f69}.tracker-note{min-height:1.2em;margin:8px 0}.finance-tag{display:inline-block;border-radius:999px;background:#efe7f6;color:#542477;padding:5px 9px;font-weight:650;white-space:nowrap}.table-action{padding:6px 10px;background:#f4ecf8;color:#592d76;border-color:#e9dbee}td.long-cell{min-width:220px;max-width:420px;white-space:pre-wrap;overflow-wrap:anywhere}dialog{width:min(560px,calc(100% - 30px));border:1px solid var(--line);border-radius:22px;padding:24px;color:inherit;box-shadow:0 20px 80px #24163540}dialog::backdrop{background:#17101e65}dialog form{display:grid;align-items:stretch;gap:13px}dialog textarea{font:inherit;padding:10px;border:1px solid #cbbbd7;border-radius:10px;min-height:100px;resize:vertical}dialog .tool-row{justify-content:flex-end}dialog p{line-height:1.5}.secondary{background:#f3eaf7;color:var(--purple);border-color:var(--line)}
+@media(max-width:980px){.equipment-grid{grid-template-columns:1fr}}@media(max-width:800px){.workspace-open main{padding:0 14px}.sidebar{background:#211929}.equipment-grid{grid-template-columns:minmax(0,1fr)}#login{padding:22px;margin-top:25px}.month-controls{flex-wrap:wrap}.profile-panel{right:0}}
 </style>
 </head>
 <body>
@@ -24,8 +26,14 @@ html{min-height:100%;scroll-padding-top:70px}body{--rail:224px;--bar:58px;--ink:
     <a href="#pmr-overview" data-view="overview">Overview</a>
     <a href="#pmr-etl" data-view="etl">ETL performance</a>
     <a href="#pmr-sites" data-view="sites">Site performance</a>
+    <a href="#pmr-register" data-view="register">ETL register</a>
+    <span class="nav-group">RESOLUTION</span>
+    <a href="#pmr-equipment" data-view="equipment">Equipment tracker</a>
+    <a href="#pmr-capex" data-view="capex">stc CAPEX</a>
+    <a href="#pmr-opex" data-view="opex">ACES OPEX</a>
+    <span class="nav-group">AUDIT</span>
     <a href="#pmr-compliance" data-view="compliance">Compliance</a>
-    <a href="#pmr-findings" data-view="findings">Findings &amp; actions</a>
+    <a href="#pmr-findings" data-view="findings">Audit findings</a>
     <a href="#pmr-workflow" data-view="workflow">Approval workflow</a>
   </nav>
   <button id="account-menu" class="sidebar-account" type="button">User settings</button>
@@ -35,8 +43,35 @@ html{min-height:100%;scroll-padding-top:70px}body{--rail:224px;--bar:58px;--ink:
 <p id="status" role="status" aria-live="polite"></p>
 <div id="dashboard" hidden>
 <div class="page-heading"><h1 id="page-title">PMR Overview</h1><p id="page-description"></p></div>
-<section class="filters" id="filters" aria-label="Performance filters"><label id="month-filter">ETL month<select id="month"></select></label><label>Region<select id="region"></select></label><label>District<select id="district"></select></label><label id="site-filter" hidden>Search site ID<input id="site-search" type="search" autocomplete="off"></label><label id="findings-filter" hidden>Validation status<select id="findingStatus"><option value="">All statuses</option><option>Pending</option><option>Verified closed</option></select></label><button id="reset-filters" type="button">Reset filters</button></section>
+<section class="filters" id="filters" aria-label="Performance filters"><div class="month-controls" id="month-filter"><label>PMR month<input id="month" type="month" placeholder="YYYY-MM" pattern="[0-9]{4}-[0-9]{2}"></label><label><input id="all-months" type="checkbox"> All months</label></div><label>Region<select id="region"></select></label><label id="district-filter">District<select id="district"></select></label><label id="site-filter" hidden>Search site ID<input id="site-search" type="search" autocomplete="off"></label><label id="findings-filter" hidden>Validation status<select id="findingStatus"><option value="">All statuses</option><option>Pending</option><option>Verified closed</option></select></label><button id="reset-filters" type="button">Reset filters</button></section>
 <div class="cards" id="cards" data-pages="overview"></div>
+<section class="equipment-figure" data-pages="overview equipment capex opex">
+  <div class="equipment-grid"><div><h2>Equipment resolution</h2><svg id="equipment-hex" viewBox="0 0 560 390" role="group" aria-label="Open findings across six equipment dimensions"></svg><small id="equipment-note"></small></div><div class="cards" id="equipment-metrics"></div></div>
+</section>
+<section data-pages="equipment capex opex"><h2 id="tracker-title">Regional resolution tracker</h2>
+  <div class="tool-row">
+    <label>Equipment<select id="equipment-dimension"></select></label>
+    <label>Resolution status<select id="equipment-status"></select></label>
+    <label>Search findings<input id="equipment-search" type="search" placeholder="Site ID or issue"></label>
+    <label><span>Overdue only</span><input id="equipment-overdue" type="checkbox"></label>
+  </div>
+  <p id="tracker-notice" class="tracker-note" role="status"></p>
+  <div class="scroll" id="equipment-table"></div>
+  <div class="pagination"><button id="equipment-prev" type="button" class="secondary">Previous</button><span id="equipment-page"></span><button id="equipment-next" type="button" class="secondary">Next</button></div>
+</section>
+<section data-pages="register"><h2>ETL test register</h2>
+  <div class="tool-row" id="register-filters"><label>Site ID<input id="register-site" type="search" placeholder="Search site ID"></label><label>Test result<select id="register-result"><option value="">All results</option><option>PASS</option><option>FAIL</option><option value="OFF_AIR">OFF-AIR</option><option value="BLANK">Blank</option></select></label><button id="register-apply" type="button">Apply</button></div>
+  <p id="register-notice" class="tracker-note" role="status"></p><div class="scroll" id="register-table"></div>
+  <div class="pagination"><button id="register-prev" type="button" class="secondary">Previous</button><span id="register-page"></span><button id="register-next" type="button" class="secondary">Next</button></div>
+</section>
+<dialog id="equipment-editor" aria-labelledby="edit-heading"><form id="equipment-form">
+  <h2 id="edit-heading">Update resolution</h2><p id="edit-finding"></p>
+  <label>Resolution status<select id="edit-equipment-status" required></select></label>
+  <label>Mitigation target date<input id="edit-equipment-date" type="date"></label>
+  <label>Action plan<textarea id="edit-equipment-plan"></textarea></label>
+  <p id="edit-error" role="status"></p>
+  <div class="tool-row"><button id="edit-cancel" class="secondary" type="button">Cancel</button><button id="edit-save">Save update</button></div>
+</form></dialog>
 <div class="analysis" id="analysis" data-pages="overview etl compliance findings">
 <p class="analysis-summary" id="analysis-summary"></p><div class="analysis-grid" id="charts"></div>
 </div>
@@ -65,7 +100,11 @@ const views={
   etl:['ETL Performance','Compare October and November results by region and district.'],
   sites:['Site Performance','Find a site and review its ETL counts for the selected month.'],
   compliance:['District Compliance','Review November audit scores and work orders by district.'],
-  findings:['Findings & Actions','Review corrective actions, evidence and closure status.'],
+  register:['ETL Register','Review individual PMR tests for the selected month or all reporting months.'],
+  equipment:['Equipment Resolution','Track regional equipment findings, mitigation dates and corrective actions.'],
+  capex:['stc CAPEX','Review and update findings classified as capital expenditure.'],
+  opex:['ACES OPEX','Review and update findings classified as operating expenditure.'],
+  findings:['Audit Findings','Review corrective actions, evidence and closure status.'],
   workflow:['Approval Workflow','See the required PMR quality checks and approval roles.']
 };
 function currentView(){
@@ -79,7 +118,9 @@ function syncView(){
   $('page-title').textContent=title;
   $('page-description').textContent=description;
   $('filters').hidden=view==='workflow';
-  $('month-filter').hidden=!['overview','etl','sites'].includes(view);
+  $('month-filter').hidden=!['overview','etl','sites','register',...equipmentViews].includes(view);
+  $('district-filter').hidden=equipmentViews.includes(view);
+  $('month').disabled=$('all-months').checked;
   $('site-filter').hidden=view!=='sites';
   $('findings-filter').hidden=view!=='findings';
   $('analysis-summary').hidden=view!=='overview';
@@ -102,15 +143,15 @@ async function readSites(token){
   }
 }
 
-async function request(path, token, body) {
+async function request(path, token, body, method=body ? 'POST' : 'GET') {
   const response = await fetch(url + path, {
-    method: body ? 'POST' : 'GET',
-    headers: {apikey:key, ...(token ? {Authorization:'Bearer '+token} : {}), ...(body ? {'Content-Type':'application/json'} : {})},
+    method,
+    headers: {apikey:key, ...(method==='PATCH'?{Prefer:'return=representation'}:{}), ...(token ? {Authorization:'Bearer '+token} : {}), ...(body ? {'Content-Type':'application/json'} : {})},
     body:body && JSON.stringify(body),
     cache:'no-store'
   });
   const result = response.status === 204 ? null : await response.json();
-  if (!response.ok) throw new Error(result.msg || result.message || 'Request failed');
+  if (!response.ok) throw new Error(result?.msg || result?.message || 'Request failed');
   return result;
 }
 function options(id, values, all) {
@@ -139,7 +180,10 @@ function table(id, columns, rows) {
     const tr = body.insertRow();
     for (const [, field, format] of columns) {
       const td = tr.insertCell();
-      td.textContent = format ? format(row[field]) : row[field] ?? '—';
+      const value=format ? format(row[field],row) : row[field] ?? '—';
+      if(value instanceof Node) td.append(value);
+      else td.textContent=value;
+      if(['description','action_plan','service_request'].includes(field))td.classList.add('long-cell');
       if (field==='counted_status' && row[field]==='Pending') td.className='pending';
     }
   }
@@ -232,43 +276,243 @@ function renderAnalysis(month, scopedRows, currentRows, compliance, findings) {
     chart('Monthly ETL pass rate',monthData.map(([m,rows])=>[m,[rate(rows)]]),metric(['Pass rate']),pct,1),
     chart('Monthly ETL result volumes',monthData.map(([m,rows])=>[m,['pass','fail','off_air','blank','other'].map(field=>total(rows,field))]),metric(['PASS','FAIL','OFF-AIR','Blank','Other'])),
     chart('Pass rate by region',regionRates,metric(months),pct,1),
-    chart('District ETL failures · '+month,ordered.map(row=>[label(row.district),[Number(row.fail)]]),metric(['FAIL'])),
+    chart('District ETL results · '+(month||'All months'),ordered.map(row=>[label(row.district),[Number(row.pass),Number(row.fail)]]),metric(['PASS','FAIL'])),
     chart('ETL pass rate by district',districtRates,metric(months),pct,1),
     chart('District audit scores',compliance.map(row=>[label(row.district),[row.phase_1_audit,row.phase_2_audit]]),metric(['Phase 1','Phase 2']),pct,1),
     chart('November work orders by district',complianceOrder.map(row=>[label(row.district),[Number(row.closed_wo),woPending(row)]]),metric(['Closed','Remaining'])),
     chart('Findings validation by region',findingsByRegion,metric(statuses)),
     chart('Findings validation by phase',findingsByPhase,metric(statuses))
   ];
-  const pages=['overview etl','overview etl','overview etl','etl','etl','compliance','overview compliance','findings','findings'];
+  const regional=aggregate(currentRows,['region']);
+  panels.push(chart('Regional ETL results · '+(month||'All months'),regional.map(row=>[label(row.region),[row.pass,row.fail]]),metric(['PASS','FAIL'])));
+  const pages=['overview etl','overview etl','overview etl','etl','etl','compliance','overview compliance','findings','findings','overview etl'];
   const visible=panels.filter((_,i)=>pages[i].split(' ').includes(currentView()));
   $('charts').replaceChildren(...visible);
 }
+const equipmentNames={Gen:'Generator',DC:'DC power',HVAC:'HVAC',AC:'Air conditioning',FACP:'FACP',SACP:'SACP'};
+const equipmentAxes=Object.keys(equipmentNames);
+const resolutionStatuses=['Open','In Progress','Pending ACES','Pending stc','Closed'];
+const equipmentFields='id,site_id,region,issue_date,description,owner,mitigation_date,action_plan,status,dimensions,updated_at';
+const equipmentViews=['equipment','capex','opex'];
+const equipmentPageSize=25, registerPageSize=50;
+let equipmentPage=0, registerPage=0, activeEdit, saving=false, registerSequence=0, registerKey='';
+const selectedMonth=()=>$('all-months').checked?'':$('month').value;
+const monthKey=value=>{
+  const date=new Date('1 '+value+' UTC');
+  return Number.isNaN(date.valueOf())?'':date.toISOString().slice(0,7);
+};
+const monthLabel=key=>key ? new Intl.DateTimeFormat('en',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(key+'-01T00:00Z')) : 'All months';
+const todayRiyadh=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const classOf=row=>/\bCAPEX\b/i.test(row.description??'')?'CAPEX':/\bOPEX\b/i.test(row.description??'')?'OPEX':'Normal operation';
+const accountable=row=>({CAPEX:'stc',OPEX:'ACES'}[classOf(row)]??(row.owner||'—'));
+const dimensionsOf=row=>Array.isArray(row.dimensions)?row.dimensions:[];
+const overdue=(row,today)=>row.status!=='Closed' && row.mitigation_date && row.mitigation_date<today;
+const rollover=(row,today)=>row.status!=='Closed' && row.issue_date && row.issue_date.slice(0,7)<today.slice(0,7);
+function aggregate(rows,keys){
+  const groups=new Map();
+  for(const row of rows){
+    const id=JSON.stringify(keys.map(key=>row[key]));
+    const group=groups.get(id)??Object.fromEntries(keys.map(key=>[key,row[key]]));
+    for(const field of ['pass','fail','off_air','blank','other']) group[field]=(group[field]??0)+Number(row[field]??0);
+    groups.set(id,group);
+  }
+  return [...groups.values()].map(row=>({...row,pass_rate:rate([row])}));
+}
+async function readEquipment(token){
+  const rows=[];
+  for(let offset=0;;offset+=500){
+    const page=await request('/rest/v1/pmr_findings?select='+equipmentFields+'&order=id&limit=500&offset='+offset,token);
+    rows.push(...page);
+    if(page.length<500)return rows;
+  }
+}
+function svgNode(tag,attributes,text){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  Object.entries(attributes).forEach(([key,value])=>node.setAttribute(key,value));
+  if(text!==undefined)node.textContent=text;
+  return node;
+}
+function equipmentHex(rows){
+  const canvas=$('equipment-hex'), open=rows.filter(row=>row.status!=='Closed');
+  const counts=equipmentAxes.map(dim=>open.filter(row=>dimensionsOf(row).includes(dim)).length);
+  const scale=Math.max(1,...counts);
+  const point=(axis,radius)=>{
+    const angle=axis*Math.PI/3-Math.PI/2;
+    return [280+Math.cos(angle)*radius,195+Math.sin(angle)*radius];
+  };
+  const coords=radii=>radii.map((radius,axis)=>point(axis,radius).join(',')).join(' ');
+  canvas.replaceChildren();
+  for(const radius of [120,90,60,30]){
+    canvas.append(svgNode('polygon',{points:coords(equipmentAxes.map(()=>radius)),fill:radius===120?'#faf7fd':'none',stroke:'#e2d6ed'}));
+  }
+  equipmentAxes.forEach((dim,i)=>{
+    const [x,y]=point(i,120);
+    canvas.append(svgNode('line',{x1:280,y1:195,x2:x,y2:y,stroke:'#e2d6ed'}));
+  });
+  canvas.append(svgNode('polygon',{points:coords(counts.map(n=>n*120/scale)),fill:'#9d69ca','fill-opacity':.32,stroke:'#653390','stroke-width':2.5}));
+  equipmentAxes.forEach((dim,i)=>{
+    const [x,y]=point(i,160), [dx,dy]=point(i,counts[i]*120/scale);
+    const active=$('equipment-dimension').value===dim;
+    canvas.append(svgNode('circle',{cx:dx,cy:dy,r:4,fill:'#653390'}));
+    const group=svgNode('g',{role:'button',tabindex:0,'aria-label':equipmentNames[dim]+', '+counts[i]+' open findings','aria-pressed':active});
+    group.append(svgNode('rect',{x:x-65,y:y-22,width:130,height:44,rx:13,fill:active?'#643b8f':'#fff',stroke:'#e2d6ed'}));
+    group.append(svgNode('text',{x,y:y-3,'text-anchor':'middle',fill:active?'white':'#352140','font-size':13},equipmentNames[dim]));
+    group.append(svgNode('text',{x,y:y+15,'text-anchor':'middle',fill:active?'white':'#653390','font-size':14,'font-weight':700},count(counts[i])));
+    const activate=()=>{
+      $('equipment-dimension').value=active?'':dim;
+      equipmentPage=0;
+      if(currentView()==='overview')location.hash='#pmr-equipment';
+      else renderEquipment();
+      [...canvas.querySelectorAll('g[role=button]')][i]?.focus();
+    };
+    group.addEventListener('click',activate);
+    group.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();activate();}});
+    canvas.append(group);
+  });
+  const mixed=open.filter(row=>dimensionsOf(row).filter(dim=>equipmentAxes.includes(dim)).length>1).length;
+  const other=open.filter(row=>!dimensionsOf(row).some(dim=>equipmentAxes.includes(dim))).length;
+  $('equipment-note').textContent=count(mixed)+' open findings span multiple axes. '+count(other)+' open findings have no equipment axis. Equipment records use region and issue month.';
+}
+function renderEquipment(){
+  const view=currentView(), region=$('region').value, month=selectedMonth();
+  const category=view==='capex'?'CAPEX':view==='opex'?'OPEX':'';
+  const base=data.equipment.filter(row=>(!region||row.region.toUpperCase()===region) &&
+    (!month||row.issue_date?.slice(0,7)===month) && (!category||classOf(row)===category));
+  const today=todayRiyadh(), pending=base.filter(row=>row.status!=='Closed');
+  equipmentHex(base);
+  $('equipment-metrics').replaceChildren(card('Equipment findings',count(base.length)),card('Open resolutions',count(pending.length)),
+    card('Overdue actions',count(pending.filter(row=>overdue(row,today)).length)),
+    card('Carried over',count(pending.filter(row=>rollover(row,today)).length)),
+    card('CAPEX · stc',count(base.filter(row=>classOf(row)==='CAPEX').length)),
+    card('OPEX · ACES',count(base.filter(row=>classOf(row)==='OPEX').length)));
+  if(!equipmentViews.includes(view))return;
+  $('tracker-title').textContent=views[view][0];
+  const dim=$('equipment-dimension').value, status=$('equipment-status').value, q=$('equipment-search').value.trim().toLowerCase();
+  const filtered=base.filter(row=>(!dim||dimensionsOf(row).includes(dim)) &&
+    (!status||row.status===status) && (!$('equipment-overdue').checked||overdue(row,today)) &&
+    (!q||[row.id,row.site_id,row.description,row.action_plan].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>(b.issue_date??'').localeCompare(a.issue_date??'')||b.id-a.id);
+  equipmentPage=Math.min(equipmentPage,Math.max(0,Math.ceil(filtered.length/equipmentPageSize)-1));
+  const start=equipmentPage*equipmentPageSize;
+  const rows=filtered.slice(start,start+equipmentPageSize).map(row=>({
+    ...row, equipment:dimensionsOf(row).join(', '), classification:classOf(row), responsibility:accountable(row),
+    target: overdue(row,today)?row.mitigation_date+' · Overdue':row.mitigation_date,
+    carry:rollover(row,today)?'Carried over':''
+  }));
+  table('equipment-table',[
+    ['Site','site_id'],regionCol,['Issue date','issue_date'],['Equipment','equipment'],['Finding','description'],
+    ['Classification','classification'],['Accountable','responsibility'],['Resolution','status'],
+    ['Target date','target'],['Action plan','action_plan'],['History','carry'],['Edit','id',(_,row)=>{
+      const button=document.createElement('button');
+      button.type='button';button.className='table-action';button.textContent='Update';
+      button.setAttribute('aria-label','Update finding '+row.id+' for '+row.site_id);
+      button.addEventListener('click',()=>editEquipment(row));
+      return button;
+    }]
+  ],rows);
+  $('equipment-prev').disabled=start===0;
+  $('equipment-next').disabled=start+equipmentPageSize>=filtered.length;
+  $('equipment-page').textContent=filtered.length ? count(start+1)+'–'+count(start+rows.length)+' of '+count(filtered.length) : '0 findings';
+}
+function editEquipment(row){
+  activeEdit=row;
+  $('edit-finding').textContent=row.site_id+' · '+row.region+' · '+row.description;
+  $('edit-equipment-status').value=row.status;
+  $('edit-equipment-date').value=row.mitigation_date??'';
+  $('edit-equipment-plan').value=row.action_plan??'';
+  $('edit-error').textContent='';
+  $('equipment-editor').showModal();
+}
+async function saveEquipment(event){
+  event.preventDefault();
+  if(!activeEdit||!session||saving)return;
+  const status=$('edit-equipment-status').value, action_plan=$('edit-equipment-plan').value.trim();
+  if(status==='Closed'&&!action_plan){
+    $('edit-error').textContent='Enter the action taken before closing this finding.';
+    return;
+  }
+  const finding=activeEdit, auth=session, authToken=session.access_token;
+  const filter=new URLSearchParams({id:'eq.'+finding.id,updated_at:'eq.'+finding.updated_at,select:equipmentFields});
+  saving=$('edit-save').disabled=$('edit-cancel').disabled=true;
+  $('edit-error').textContent='';
+  try{
+    const rows=await request('/rest/v1/pmr_findings?'+filter,authToken,{
+      status,action_plan,mitigation_date:$('edit-equipment-date').value||null
+    },'PATCH');
+    if(session!==auth)return;
+    if(!rows.length)throw new Error('This finding changed or is no longer accessible. Sign in again to reload it.');
+    data.equipment=data.equipment.map(row=>row.id===finding.id?rows[0]:row);
+    $('equipment-editor').close();
+    renderEquipment();
+    $('tracker-notice').textContent='Finding #'+finding.id+' updated.';
+  }catch(error){if(session===auth)$('edit-error').textContent=error.message;}
+  finally{saving=$('edit-save').disabled=$('edit-cancel').disabled=false;}
+}
+async function renderRegister(reset=false){
+  if(currentView()!=='register'||!session)return;
+  const filters={
+    p_month:selectedMonth()||null,p_region:$('region').value||null,p_district:$('district').value||null,
+    p_site:$('register-site').value.trim()||null,p_result:$('register-result').value||null
+  };
+  const filterKey=JSON.stringify(filters);
+  if(reset||filterKey!==registerKey)registerPage=0;
+  registerKey=filterKey;
+  const page=registerPage, token=session.access_token, requestId=++registerSequence;
+  $('register-notice').textContent='Loading ETL tests…';
+  $('register-table').replaceChildren();
+  $('register-prev').disabled=$('register-next').disabled=true;
+  try{
+    const all=await request('/rest/v1/rpc/pmr_etl_register',token,{...filters,p_offset:page*registerPageSize});
+    if(requestId!==registerSequence||currentView()!=='register')return;
+    const rows=all.slice(0,registerPageSize);
+    table('register-table',[
+      ['PMR month','month',monthLabel],regionCol,districtCol,['Site','site'],
+      ['Request','request_id'],['Task','task_id'],['ETL','etl_id'],['Equipment','equipment'],
+      ['Test / service request','service_request'],['Result','result',label],['Task status','task_status'],
+      ['Scheduled','scheduled_at'],['Completed','completed_at']
+    ],rows);
+    $('register-page').textContent=rows.length?'Rows '+count(page*registerPageSize+1)+'–'+count(page*registerPageSize+rows.length):'0 results';
+    $('register-notice').textContent='';
+    $('register-prev').disabled=page===0;
+    $('register-next').disabled=all.length<=registerPageSize;
+  }catch(error){
+    if(requestId!==registerSequence||currentView()!=='register')return;
+    $('register-notice').textContent=error.message;
+    $('register-page').textContent='';
+    $('register-prev').disabled=page===0;
+  }
+}
+
 function render() {
-  const month=$('month').value, region=$('region').value;
+  if(!data)return;
+  const month=selectedMonth(), displayMonth=month?monthLabel(month):'', region=$('region').value;
+  const inMonth=row=>!month||monthKey(row.month)===month;
   const regionalMatch=row=>!region || row.region===region;
   options('district',distinct(data.districts.filter(regionalMatch).map(row=>row.district)),'All districts');
   const district=$('district').value;
   const inScope=row=>regionalMatch(row) && (!district || districtKey(row.district)===district);
-  const districtRows=data.districts.filter(row=>row.month===month && inScope(row));
+  const districtRows=aggregate(data.districts.filter(row=>inMonth(row) && inScope(row)),['region','district']);
   const compliance=data.compliance.filter(inScope);
   const findings=data.findings.filter(inScope);
   const pass=total(districtRows,'pass'), fail=total(districtRows,'fail'), planned=total(compliance,'planned_wo');
   const verified=findings.filter(row=>row.counted_status==='Verified closed').length;
   $('cards').replaceChildren(card('ETL pass rate',pct(pass+fail ? pass/(pass+fail) : null)),card('ETL failures',count(fail)),card('November WO closure',pct(planned ? total(compliance,'closed_wo')/planned : null)),card('Verified findings',pct(findings.length ? verified/findings.length : null)),card('Pending validation',count(findings.filter(row=>row.counted_status==='Pending').length)));
-  renderAnalysis(month,data.districts.filter(inScope),districtRows,compliance,findings);
-  table('regional',[regionCol,...etlCols],data.regional.filter(row=>row.month===month && regionalMatch(row)));
+  renderAnalysis(displayMonth,data.districts.filter(inScope),districtRows,compliance,findings);
+  table('regional',[regionCol,...etlCols],aggregate(districtRows,['region']));
   table('districts',[regionCol,districtCol,...etlCols],districtRows);
   table('compliance',[regionCol,districtCol,['Phase 1 audit','phase_1_audit',pct],['Phase 2 audit','phase_2_audit',pct],['Change (pp)','change_pp',count],['Planned WOs','planned_wo',count],['Closed WOs','closed_wo',count],['WO closure','wo_closure',pct],['Verified ETLs','verified_etls',count],['Verified findings','verified_complete',pct],['Pending validation','pending_validation',pct]],compliance);
   table('findings',[regionCol,districtCol,['Phase','phase'],['Finding','finding'],['Corrective action','corrective_action'],['Owner','owner_role'],['Target date','target_date'],['Expected evidence','expected_evidence'],['District update','district_update'],['Status','status'],['Evidence','evidence'],['Approval reference','approval_reference'],['Validation','counted_status']],findings.filter(row=>!$('findingStatus').value || row.counted_status===$('findingStatus').value));
   if(currentView()==='sites'){
     const query=$('site-search').value.trim().toUpperCase();
-    const rows=data.sites.filter(row=>row.month===month && inScope(row) && row.site.toUpperCase().includes(query))
+    const rows=aggregate(data.sites.filter(row=>inMonth(row) && inScope(row) && row.site.toUpperCase().includes(query)),['region','district','site'])
       .map(row=>({...row,pass_rate:rate([row])}))
       .sort((a,b)=>b.fail-a.fail || a.site.localeCompare(b.site));
     const highest=rows.filter(row=>row.fail>0).slice(0,12);
     $('site-chart').replaceChildren(chart('Sites with the most ETL failures',highest.map(row=>[row.site+' · '+label(row.district),[row.fail]]),[['FAIL',palette[0]]]));
     table('sites',[['Site','site'],regionCol,districtCol,...etlCols],rows);
   }
+  if(currentView()==='overview'||equipmentViews.includes(currentView()))renderEquipment();
+  if(currentView()==='register')void renderRegister();
   syncView();
   table('workflow',[['Step','step'],['Role','role'],['Required check','required_check'],['Record retained','record_retained']],data.workflow);
 }
@@ -280,16 +524,28 @@ $('signIn').addEventListener('submit',async event=>{
   try {
     const credentials=Object.fromEntries(new FormData(form));
     session=await request('/auth/v1/token?grant_type=password',null,credentials);
-    const tables={regional:'regional_performance?order=month,region',districts:'district_performance?order=month,region,district',compliance:'compliance?order=region,district',findings:'tracker?order=region,district,phase,finding',workflow:'approval_workflow?order=step'};
-    data=Object.fromEntries(await Promise.all(Object.entries(tables).map(async ([name,table])=>[name,await request('/rest/v1/pmr_etl_'+table,session.access_token)])));
-    if (!data.districts.length) throw new Error('No PMR data is assigned to this account.');
-    options('month',distinct(data.districts.map(row=>row.month)).sort((a,b)=>monthOrder(b,a)));
-    options('region',distinct(data.districts.map(row=>row.region)),'All assigned regions');
-    data.sites=await readSites(session.access_token);
+    const tables={districts:'district_performance?order=month,region,district',compliance:'compliance?order=region,district',findings:'tracker?order=region,district,phase,finding',workflow:'approval_workflow?order=step'};
+    const token=session.access_token;
+    const [reports,sites,equipment,members]=await Promise.all([
+      Promise.all(Object.entries(tables).map(async ([name,table])=>[name,await request('/rest/v1/pmr_etl_'+table,token)])),
+      readSites(token),readEquipment(token),request('/rest/v1/pmr_region_members?select=region',token)
+    ]);
+    if(!members.length)throw new Error('No PMR regions are assigned to this account.');
+    data={...Object.fromEntries(reports),sites,equipment};
+    const etlMonths=distinct(data.districts.map(row=>monthKey(row.month)).filter(Boolean));
+    const months=distinct([...etlMonths,...equipment.map(row=>row.issue_date?.slice(0,7)).filter(Boolean)]);
+    $('month').min=months[0]??'';
+    $('month').max=months.at(-1)??'';
+    $('month').value=etlMonths.at(-1)??months.at(-1)??'';
+    $('all-months').checked=!$('month').value;
+    options('region',distinct(members.map(row=>row.region.toUpperCase())),'All assigned regions');
+    options('equipment-dimension',[...equipmentAxes,'Other','NA'],'All equipment');
+    options('equipment-status',resolutionStatuses,'All statuses');
+    options('edit-equipment-status',resolutionStatuses);
     const email=session.user?.email ?? credentials.email;
     $('account-email').textContent=email;
     $('profile-email').textContent=email;
-    $('account-regions').textContent=distinct(data.districts.map(row=>label(row.region))).join(', ');
+    $('account-regions').textContent=distinct(members.map(row=>row.region)).join(', ');
     $('profile').hidden=false;
     $('sidebar').hidden=false;
     $('menu-toggle').hidden=false;
@@ -325,6 +581,18 @@ $('logout').addEventListener('click',async ()=>{
   $('site-search').value='';
   $('findingStatus').value='';
   $('sites').replaceChildren();
+  registerSequence++;
+  registerKey='';
+  registerPage=equipmentPage=0;
+  activeEdit=null;
+  if($('equipment-editor').open)$('equipment-editor').close();
+  for(const id of ['equipment-hex','equipment-metrics','equipment-table','register-table'])$(id).replaceChildren();
+  for(const id of ['equipment-note','equipment-page','equipment-search','tracker-notice','register-site','register-result','register-notice','register-page','edit-finding','edit-equipment-date','edit-equipment-plan','edit-error']){
+    const element=$(id);
+    if('value' in element)element.value='';
+    else element.textContent='';
+  }
+  $('equipment-overdue').checked=false;
   $('site-chart').replaceChildren();
   document.body.classList.remove('workspace-open','menu-collapsed');
   $('logout').hidden=true;
@@ -336,7 +604,16 @@ $('menu-toggle').addEventListener('click',()=>menu(document.body.classList.conta
 $('account-menu').addEventListener('click',()=>{$('profile').open=true;$('profile-email').focus();});
 $('site-search').addEventListener('input',render);
 $('reset-filters').addEventListener('click',()=>{
-  $('month').selectedIndex=0;
+  $('month').value=distinct(data.districts.map(row=>monthKey(row.month)).filter(Boolean)).at(-1)??$('month').max;
+  $('all-months').checked=!$('month').value;
+  $('equipment-dimension').value='';
+  $('equipment-status').value='';
+  $('equipment-search').value='';
+  $('equipment-overdue').checked=false;
+  $('register-site').value='';
+  $('register-result').value='';
+  registerKey='';
+  equipmentPage=0;
   $('region').value='';
   $('district').value='';
   $('site-search').value='';
@@ -349,7 +626,22 @@ window.addEventListener('hashchange',()=>{
   if(matchMedia('(max-width: 800px)').matches)menu(false);
   render();
 });
-for(const id of ['month','region','district','findingStatus']) $(id).addEventListener('change',render);
+for(const id of ['month','all-months','region','district','findingStatus']) $(id).addEventListener('change',()=>{
+  if(id==='month'&&!/^\d{4}-(0[1-9]|1[0-2])$/.test($('month').value))$('all-months').checked=true;
+  if(id==='all-months'&&!$('all-months').checked&&!$('month').value)$('month').value=$('month').max;
+  equipmentPage=0;render();
+});
+for(const id of ['equipment-dimension','equipment-status','equipment-overdue','equipment-search'])$(id).addEventListener('input',()=>{equipmentPage=0;renderEquipment();});
+$('equipment-prev').addEventListener('click',()=>{equipmentPage--;renderEquipment();});
+$('equipment-next').addEventListener('click',()=>{equipmentPage++;renderEquipment();});
+$('equipment-form').addEventListener('submit',saveEquipment);
+$('edit-cancel').addEventListener('click',()=>$('equipment-editor').close());
+$('equipment-editor').addEventListener('cancel',event=>{if(saving)event.preventDefault();});
+$('register-apply').addEventListener('click',()=>void renderRegister(true));
+$('register-site').addEventListener('keydown',event=>{if(event.key==='Enter')void renderRegister(true);});
+$('register-result').addEventListener('change',()=>void renderRegister(true));
+$('register-prev').addEventListener('click',()=>{registerPage=Math.max(0,registerPage-1);void renderRegister();});
+$('register-next').addEventListener('click',()=>{registerPage++;void renderRegister();});
 </script>
 </body>
 </html>
