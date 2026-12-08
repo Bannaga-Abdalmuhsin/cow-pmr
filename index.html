@@ -483,6 +483,29 @@ async function renderRegister(reset=false){
   }
 }
 
+function showNovemberClosure(region,district){
+  const active=session;
+  const summary=card('November ETL request closure','Loading…');
+  summary.title='Closed requests divided by distinct requests in the November ETL export.';
+  $('cards').append(summary);
+  const key=JSON.stringify([region,district]);
+  active.novemberClosure??=new Map();
+  if(!active.novemberClosure.has(key)){
+    const result=request('/rest/v1/rpc/pmr_november_request_closure',active.access_token,{
+      p_region:region||null,p_district:district||null
+    });
+    active.novemberClosure.set(key,result);
+    result.catch(()=>active.novemberClosure.delete(key));
+  }
+  active.novemberClosure.get(key).then(([row])=>{
+    if(session!==active)return;
+    summary.querySelector('strong').textContent=row?.exported
+      ? pct(row.closed/row.exported)+' ('+count(row.closed)+'/'+count(row.exported)+')'
+      : 'No requests';
+  }).catch(()=>{
+    if(session===active)summary.querySelector('strong').textContent='Unavailable';
+  });
+}
 function render() {
   if(!data)return;
   const month=selectedMonth(), displayMonth=month?monthLabel(month):'', region=$('region').value;
@@ -496,7 +519,8 @@ function render() {
   const findings=data.findings.filter(inScope);
   const pass=total(districtRows,'pass'), fail=total(districtRows,'fail'), planned=total(compliance,'planned_wo');
   const verified=findings.filter(row=>row.counted_status==='Verified closed').length;
-  $('cards').replaceChildren(card('ETL pass rate',pct(pass+fail ? pass/(pass+fail) : null)),card('ETL failures',count(fail)),card('November WO closure',pct(planned ? total(compliance,'closed_wo')/planned : null)),card('Verified findings',pct(findings.length ? verified/findings.length : null)),card('Pending validation',count(findings.filter(row=>row.counted_status==='Pending').length)));
+  $('cards').replaceChildren(card('ETL pass rate',pct(pass+fail ? pass/(pass+fail) : null)),card('ETL failures',count(fail)),card('November audit WO closure',pct(planned ? total(compliance,'closed_wo')/planned : null)),card('Verified findings',pct(findings.length ? verified/findings.length : null)),card('Pending validation',count(findings.filter(row=>row.counted_status==='Pending').length)));
+  if(currentView()==='overview' && (!month||month==='2026-11'))showNovemberClosure(region,district);
   renderAnalysis(displayMonth,data.districts.filter(inScope),districtRows,compliance,findings);
   table('regional',[regionCol,...etlCols],aggregate(districtRows,['region']));
   table('districts',[regionCol,districtCol,...etlCols],districtRows);
