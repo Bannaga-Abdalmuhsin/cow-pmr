@@ -262,13 +262,16 @@ function dataTable(id, o) {
     st.page = Math.min(st.page, pages - 1);
     const start = st.page * pageSize, view = rows.slice(start, start + pageSize);
     counter.textContent = rows.length === o.rows.length ? count(rows.length) + (rows.length === 1 ? ' row' : ' rows') : count(rows.length) + ' of ' + count(o.rows.length) + ' rows';
-    if (!o.rows.length) { scroll.replaceChildren(o.empty ?? emptyState('No records match these filters', 'Try widening the month, region or district.')); scroll.className = ''; pager.hidden = true; return; }
+    if (!o.rows.length) { scroll.replaceChildren(o.empty ?? emptyState('No records match these filters', 'Try widening the month, region or district.')); scroll.className = ''; scroll.removeAttribute('role'); scroll.removeAttribute('aria-label'); scroll.removeAttribute('tabindex'); pager.hidden = true; return; }
     if (!rows.length) {
-      scroll.className = '';
+      scroll.className = ''; scroll.removeAttribute('role'); scroll.removeAttribute('aria-label'); scroll.removeAttribute('tabindex');
       scroll.replaceChildren(emptyState('No matches', 'Nothing matches “' + st.q.trim() + '”.', h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { st.q = ''; const i = $(id + '-q'); if (i) i.value = ''; paint(); } }, 'Clear search')));
       pager.hidden = true; return;
     }
     scroll.className = 'scroll';
+    scroll.tabIndex = 0;
+    scroll.setAttribute('role', 'region');
+    scroll.setAttribute('aria-label', (o.searchLabel ?? 'Data').replace(/^Search /, '') + ' table');
     scroll.replaceChildren(buildTable(o.columns, view, {
       stack: o.stack, sort: st.sort,
       onSort: col => { st.sort = st.sort?.key === col.key ? { key: col.key, dir: -st.sort.dir } : { key: col.key, dir: col.num ? -1 : 1 }; paint(); }
@@ -549,7 +552,7 @@ async function loadRegister(reset = false) {
       { key: 'service_request', label: 'Test / service request', cls: 'wide', render: r => h('span', { class: 'clamp', title: r.service_request ?? '' }, r.service_request ?? '—') },
       { key: 'task_status', label: 'Task status' }, { key: 'scheduled_at', label: 'Scheduled' }, { key: 'completed_at', label: 'Completed' }
     ];
-    box.replaceChildren(rows.length ? h('div', { class: 'scroll tall' }, buildTable(cols, rows, { stack: true })) : emptyState('No ETL tests match these filters', 'Try another result, site ID or month.', h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { ui.regSite = ''; ui.regResult = ''; render(); } }, 'Clear register filters')));
+    box.replaceChildren(rows.length ? h('div', { class: 'scroll tall', tabindex: '0', role: 'region', 'aria-label': 'ETL register results' }, buildTable(cols, rows, { stack: true })) : emptyState('No ETL tests match these filters', 'Try another result, site ID or month.', h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { ui.regSite = ''; ui.regResult = ''; render(); } }, 'Clear register filters')));
     $('register-page').textContent = rows.length ? 'Rows ' + count(page * registerPageSize + 1) + '–' + count(page * registerPageSize + rows.length) + ' · Page ' + (page + 1) : '0 results';
     notice.textContent = ''; notice.className = 'notice';
     prev.disabled = page === 0; next.disabled = all.length <= registerPageSize;
@@ -870,6 +873,7 @@ $('signIn').addEventListener('submit', async event => {
     const email = session.user?.email ?? creds.email;
     $('account-email').textContent = email;
     $('account-name').textContent = email;
+    $('account-btn').setAttribute('aria-label', 'Account menu for ' + email);
     $('avatar').textContent = (email.trim()[0] ?? '?').toUpperCase();
     $('account-regions').replaceChildren(...distinct(members.map(r => r.region.toUpperCase())).map(r => badge(label(r), '', true)));
     buildNav();
@@ -889,6 +893,9 @@ $('logout').addEventListener('click', async () => {
   Object.assign(ui, { dim: '', status: '', overdue: false, findStatus: '', regSite: '', regResult: '' });
   if ($('editor').open) $('editor').close();
   closeAccount(false);
+  $('account-btn').setAttribute('aria-label', 'Account');
+  $('account-name').textContent = 'Account';
+  $('avatar').textContent = '?';
   $('view').replaceChildren(); $('scope-summary').replaceChildren(); $('account-email').textContent = ''; $('account-regions').replaceChildren();
   for (const id of ['month', 'region', 'district']) $(id).replaceChildren();
   $('month').value = ''; $('all-months').checked = false;
